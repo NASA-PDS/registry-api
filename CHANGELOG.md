@@ -1,12 +1,16 @@
 # Changelog
 
-## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-11-09)
+## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-12-01)
 
 [Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.7...«unknown»)
 
 **Requirements:**
 
 - As a developer, I want to run the integration tests locally and have github actions do it [\#759](https://github.com/NASA-PDS/registry-api/issues/759)
+
+**Other closed issues:**
+
+- Upgrade to OpenJDK 25, Oracle Java 17 is EOL [\#819](https://github.com/NASA-PDS/registry-api/issues/819)
 
 ## [v1.7.7](https://github.com/NASA-PDS/registry-api/tree/v1.7.7) (2026-11-04)
 
