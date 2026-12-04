@@ -1,8 +1,32 @@
 # Changelog
 
-## [release/1.7.4](https://github.com/NASA-PDS/registry-api/tree/release/1.7.4) (2026-11-03)
+## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-12-01)
 
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.2-deploy...release/1.7.4)
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.7...«unknown»)
+
+**Requirements:**
+
+- As a developer, I want to run the integration tests locally and have github actions do it [\#759](https://github.com/NASA-PDS/registry-api/issues/759)
+
+**Other closed issues:**
+
+- Upgrade to OpenJDK 25, Oracle Java 17 is EOL [\#819](https://github.com/NASA-PDS/registry-api/issues/819)
+
+## [v1.7.7](https://github.com/NASA-PDS/registry-api/tree/v1.7.7) (2026-11-04)
+
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.7-rc.3...v1.7.7)
+
+## [v1.7.7-rc.3](https://github.com/NASA-PDS/registry-api/tree/v1.7.7-rc.3) (2026-11-04)
+
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.7-rc.2...v1.7.7-rc.3)
+
+## [v1.7.7-rc.2](https://github.com/NASA-PDS/registry-api/tree/v1.7.7-rc.2) (2026-11-03)
+
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.4...v1.7.7-rc.2)
+
+## [v1.7.4](https://github.com/NASA-PDS/registry-api/tree/v1.7.4) (2026-11-03)
+
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.2-deploy...v1.7.4)
 
 **Defects:**
 
@@ -33,15 +57,7 @@
 
 ## [v1.7.2](https://github.com/NASA-PDS/registry-api/tree/v1.7.2) (2026-07-28)
 
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/release/1.7.2...v1.7.2)
-
-## [release/1.7.2](https://github.com/NASA-PDS/registry-api/tree/release/1.7.2) (2026-07-28)
-
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/release/1.7.1...release/1.7.2)
-
-## [release/1.7.1](https://github.com/NASA-PDS/registry-api/tree/release/1.7.1) (2026-07-28)
-
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.6.2...release/1.7.1)
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.6.2...v1.7.2)
 
 **Requirements:**
 
@@ -74,11 +90,7 @@
 
 ## [v1.6.2](https://github.com/NASA-PDS/registry-api/tree/v1.6.2) (2025-07-09)
 
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/release/1.6.2...v1.6.2)
-
-## [release/1.6.2](https://github.com/NASA-PDS/registry-api/tree/release/1.6.2) (2025-07-09)
-
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/1.6.1...release/1.6.2)
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/1.6.1...v1.6.2)
 
 ## [1.6.1](https://github.com/NASA-PDS/registry-api/tree/1.6.1) (2025-07-09)
 
@@ -94,11 +106,7 @@
 
 ## [v1.6.0](https://github.com/NASA-PDS/registry-api/tree/v1.6.0) (2025-06-26)
 
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/release/1.6.0...v1.6.0)
-
-## [release/1.6.0](https://github.com/NASA-PDS/registry-api/tree/release/1.6.0) (2025-06-25)
-
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.5.0...release/1.6.0)
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.5.0...v1.6.0)
 
 **Requirements:**
 
@@ -128,11 +136,7 @@
 
 ## [v1.5.0](https://github.com/NASA-PDS/registry-api/tree/v1.5.0) (2024-09-03)
 
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/release/1.5.0...v1.5.0)
-
-## [release/1.5.0](https://github.com/NASA-PDS/registry-api/tree/release/1.5.0) (2024-09-03)
-
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.4.1...release/1.5.0)
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.4.1...v1.5.0)
 
 **Requirements:**
 
@@ -177,11 +181,7 @@
 
 ## [v1.4.1](https://github.com/NASA-PDS/registry-api/tree/v1.4.1) (2024-02-29)
 
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/release/1.4.1...v1.4.1)
-
-## [release/1.4.1](https://github.com/NASA-PDS/registry-api/tree/release/1.4.1) (2024-02-29)
-
-[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.4.0...release/1.4.1)
+[Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.4.0...v1.4.1)
 
 **Defects:**
 

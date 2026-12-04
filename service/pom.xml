@@ -37,7 +37,7 @@
   <parent>
     <groupId>gov.nasa.pds</groupId>
     <artifactId>registry-api</artifactId>
-    <version>1.7.4</version>
+    <version>1.8.0-SNAPSHOT</version>
   </parent>
 
   <groupId>gov.nasa.pds.registry-api</groupId>
@@ -280,7 +280,7 @@
           <imageName>nasapds/registry-api-service</imageName>
           <image>
             <env>
-              <BP_JVM_VERSION>21</BP_JVM_VERSION>
+              <BP_JVM_VERSION>25</BP_JVM_VERSION>
               <BPE_APPEND_JAVA_TOOL_OPTIONS>-XX:MaxDirectMemorySize=1G</BPE_APPEND_JAVA_TOOL_OPTIONS>
             </env>
           </image>
