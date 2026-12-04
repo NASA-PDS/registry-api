@@ -97,4 +97,12 @@ public class RegistryApiResponseEntityExceptionHandler extends ResponseEntityExc
     return genericExceptionHandler(ex, request, "", HttpStatus.GONE);
   }
 
+    @ExceptionHandler(value = {jakarta.validation.ConstraintViolationException.class})
+  public ResponseEntity<Object> apiContractBroken(jakarta.validation.ConstraintViolationException ex,
+      WebRequest request) {
+    
+    APIContractBrokenException apiContractBrokenException = new APIContractBrokenException(ex);
+    return genericExceptionHandler(apiContractBrokenException, request, "", HttpStatus.BAD_REQUEST);
+  }
+
 }
