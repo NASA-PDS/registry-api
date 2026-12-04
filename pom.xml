@@ -238,7 +238,7 @@ Go through this file line-by-line and replace the template values with your own.
         </plugin>
         <plugin>
             <artifactId>maven-surefire-plugin</artifactId>
-            <version>3.5.3</version>
+            <version>3.6.1</version>
         </plugin>
         <plugin>
             <artifactId>maven-failsafe-plugin</artifactId>
