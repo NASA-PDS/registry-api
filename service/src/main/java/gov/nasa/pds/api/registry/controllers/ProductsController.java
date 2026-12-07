@@ -67,9 +67,6 @@ public class ProductsController implements ProductsApi, ClassesApi, PropertiesAp
   private final ObjectMapper objectMapper;
   private OpenSearchClient openSearchClient;
 
-
-  static Integer DEFAULT_LIMIT = 2000;
-
   @Autowired
   public ProductsController(ConnectionContext connectionContext,
       ErrorMessageFactory errorMessageFactory, ObjectMapper objectMapper) {
@@ -231,7 +228,6 @@ public class ProductsController implements ProductsApi, ClassesApi, PropertiesAp
         response = new RawMultipleProductResponse(singleProductKVP);
 
       } else {
-        limit = (limit == null) ? DEFAULT_LIMIT : limit;
         response =
             this.getAllLidVid(pdsIdentifier, allRequiredProperties, limit, sort, searchAfter);
       }
