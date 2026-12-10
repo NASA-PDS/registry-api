@@ -572,6 +572,10 @@ components:
 
         behavior: query uses eq,ne,gt,ge,lt,le,(,),not,and,or operators. Properties are named as in 'properties' attributes, literals are strings between quotes, like "animal", or numbers. Detailed query specification is available at https://bit.ly/3h3D54T
 
+        Label URLs can also be queried as `metadata.label_url` or
+        `metadata.ops:Label_File_Info.ops:file_ref`. Both names refer to the registry property
+        `ops:Label_File_Info.ops:file_ref`.
+
         note: ignored when keyword is present
       required: false
       schema:

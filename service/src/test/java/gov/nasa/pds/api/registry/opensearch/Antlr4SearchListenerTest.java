@@ -7,18 +7,23 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
+import org.opensearch.client.json.jackson.JacksonJsonpMapper;
 import org.opensearch.client.opensearch._types.query_dsl.BoolQuery;
 import org.opensearch.client.opensearch._types.query_dsl.Query;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 import static org.junit.jupiter.api.Assertions.*;
+import java.io.StringWriter;
 import java.util.Arrays;
+import java.util.List;
 import gov.nasa.pds.api.registry.lexer.SearchLexer;
 import gov.nasa.pds.api.registry.lexer.SearchParser;
 import gov.nasa.pds.api.registry.model.Antlr4SearchListener;
@@ -49,7 +54,8 @@ class Antlr4SearchListenerTest {
         "ref_lid_target",
         "timestamp",
         "timestamp_A",
-        "timestamp_B"
+        "timestamp_B",
+        "ops:Label_File_Info.ops:file_ref"
         ));
   }
 
@@ -105,6 +111,33 @@ class Antlr4SearchListenerTest {
     // TODO: add asserts
 
 
+  }
+
+  @ParameterizedTest
+  @CsvSource({"metadata.label_url, eq", "metadata.label_url, like",
+      "metadata.ops:Label_File_Info.ops:file_ref, eq", "metadata.ops:Label_File_Info.ops:file_ref, like"})
+  void testLabelUrlMetadataAliases(String alias, String operator) {
+    String value = "like".equals(operator) ? "/mars*" : "/mars/label.xml";
+    String expression = " " + operator + " \"" + value + "\"";
+    String canonicalQuery = serializeQuery(this.run("ops:Label_File_Info.ops:file_ref" + expression));
+    this.setUp();
+    assertEquals(canonicalQuery, serializeQuery(this.run(alias + expression)));
+  }
+
+  private static String serializeQuery(BoolQuery query) {
+    JacksonJsonpMapper mapper = new JacksonJsonpMapper();
+    StringWriter output = new StringWriter();
+    try (var generator = mapper.jsonProvider().createGenerator(output)) {
+      query.serialize(generator, mapper);
+    }
+    return output.toString();
+  }
+
+  @Test
+  void testLabelUrlAliasRequiresIndexMapping() {
+    this.listener = new Antlr4SearchListener(List.of("lid"));
+    assertThrows(ParseCancellationException.class,
+        () -> this.run("metadata.label_url eq \"/mars/label.xml\""));
   }
 
   @Test

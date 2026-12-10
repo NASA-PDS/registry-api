@@ -6,6 +6,7 @@ import gov.nasa.pds.api.registry.ConnectionContext;
 import gov.nasa.pds.api.registry.controllers.ProductsController;
 import gov.nasa.pds.api.registry.lexer.SearchBaseListener;
 import gov.nasa.pds.api.registry.lexer.SearchParser;
+import gov.nasa.pds.api.registry.model.properties.PdsPropertyConstants;
 import gov.nasa.pds.model.PropertiesListInner;
 import jakarta.validation.constraints.NotNull;
 import java.io.IOException;
@@ -104,8 +105,14 @@ public class Antlr4SearchListener extends SearchBaseListener {
         throw new ParseCancellationException("Wildcarding request '" + fieldname + "' cannot match any field names in the LDD using regular expression " + theKey);
       }
     } else {
-      if (this.knownFieldNames.contains(fieldname)) {
-        this.fieldNames.add(SearchUtil.jsonPropertyToOpenProperty(fieldname));
+      String registryField = fieldname;
+      if (!this.knownFieldNames.contains(registryField)
+          && ("metadata.label_url".equals(fieldname)
+              || "metadata.ops:Label_File_Info.ops:file_ref".equals(fieldname))) {
+        registryField = PdsPropertyConstants.LABEL_FILE.REF.toJsonPropertyString();
+      }
+      if (this.knownFieldNames.contains(registryField)) {
+        this.fieldNames.add(SearchUtil.jsonPropertyToOpenProperty(registryField));
       } else {
         throw new ParseCancellationException("The request '" + fieldname + "' does not match any field name in the LDD.");
       }
