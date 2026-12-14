@@ -1,6 +1,6 @@
 # Changelog
 
-## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-12-04)
+## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-12-14)
 
 [Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.7...«unknown»)
 
@@ -8,8 +8,14 @@
 
 - As a developer, I want to run the integration tests locally and have github actions do it [\#759](https://github.com/NASA-PDS/registry-api/issues/759)
 
+**Defects:**
+
+- Registry API returns 500 error on any request since 11/27/2026 [\#860](https://github.com/NASA-PDS/registry-api/issues/860) [[s.critical](https://github.com/NASA-PDS/registry-api/labels/s.critical)]
+
 **Other closed issues:**
 
+- Bound the maximum value for the limit parameter [\#868](https://github.com/NASA-PDS/registry-api/issues/868)
+- Remove duplicate Registry API load balancer [\#867](https://github.com/NASA-PDS/registry-api/issues/867)
 - Upgrade to OpenJDK 25, Oracle Java 17 is EOL [\#819](https://github.com/NASA-PDS/registry-api/issues/819)
 
 ## [v1.7.7](https://github.com/NASA-PDS/registry-api/tree/v1.7.7) (2026-11-04)
