@@ -558,11 +558,13 @@ components:
       description: |
         syntax: limit=10
 
-        behavior: maximum number of matching results returned, for pagination
+        behavior: maximum number of matching results returned, for pagination.
+        The value must be between 0 and 10000, a larger value is rejected with a 400 error.
       required: false
       schema:
         type: integer
         minimum: 0
+        maximum: 10000
         default: 100
     Query:
       name: q
