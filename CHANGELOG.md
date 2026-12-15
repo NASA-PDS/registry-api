@@ -1,6 +1,6 @@
 # Changelog
 
-## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-12-14)
+## [«unknown»](https://github.com/NASA-PDS/registry-api/tree/«unknown») (2026-12-15)
 
 [Full Changelog](https://github.com/NASA-PDS/registry-api/compare/v1.7.7...«unknown»)
 
