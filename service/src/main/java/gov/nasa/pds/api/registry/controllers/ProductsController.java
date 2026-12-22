@@ -123,14 +123,28 @@ public class ProductsController implements ProductsApi, ClassesApi, PropertiesAp
           searchRequestBuilder.applyMultipleProductsDefaults(allRequiredProperties, q, keywords,
               limit, sort, searchAfter, facetFields, facetLimit, true).build();
 
-      SearchResponse<HashMap> searchResponse =
-          this.openSearchClient.search(searchRequest, HashMap.class);
+      SearchResponse<HashMap> searchResponse = searchProducts(searchRequest, q, searchAfter);
       RawMultipleProductResponse products = new RawMultipleProductResponse(searchResponse);
 
       Object transformedResponse = transformer.transform(products, userRequestedPdsProperty);
       return new ResponseEntity<Object>(transformedResponse, HttpStatus.OK);
     } catch (IOException | OpenSearchException e) {
       throw new UnhandledException(e);
+    }
+  }
+
+  private SearchResponse<HashMap> searchProducts(SearchRequest request, String q,
+      List<String> searchAfter) throws IOException, SortSearchAfterMismatchException {
+    try {
+      return this.openSearchClient.search(request, HashMap.class);
+    } catch (OpenSearchException e) {
+      if (e.status() == HttpStatus.BAD_REQUEST.value() && q != null && !q.isBlank()
+          && searchAfter != null && !searchAfter.isEmpty()) {
+        throw new SortSearchAfterMismatchException(
+            "The search service rejected this combination of q, sort and search-after. "
+                + "Check that the cursor matches the sort fields and the filter.");
+      }
+      throw e;
     }
   }
 
