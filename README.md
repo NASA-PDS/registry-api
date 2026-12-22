@@ -127,5 +127,19 @@ Integration tests are maintained in the `registry` repository as Postman collect
 **[Integration Testing Guide](https://nasa-pds.github.io/registry/developer/integration-testing.html)**
 
 All test updates must be submitted as pull requests to the [`registry` repository](https://github.com/NASA-PDS/registry).
+
+To validate the integration tests (mandatory for merge or release):
+
+    cd .github/workflows/
+    ./integration_tests.sh
+    git commit -a -m "update test results"
+    git push 
+
+
+## Release
+
+We follow the gitflow branching stategy, follow instructions in our [wiki](https://github.com/NASA-PDS/nasa-pds.github.io/wiki/Branching-Strategy-and-Release#github-flow).
+
+
     
     
