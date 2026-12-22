@@ -38,10 +38,12 @@
 # Basis
 # -----
 #
-# Normally we'd prefer Alpine Linux, but JDK 11 isn't available with it, so
-# we go with a slim Debian. Debian's good too.
+# Alpine Linux with a Temurin JRE: a small package set, so few OS vulnerabilities
+# to report. The application runs on the Tomcat embedded in the Spring Boot jar,
+# so no standalone Tomcat is needed. Alpine provides the shell and `date` used by
+# the ECS container health check and by the shell-form `CMD` below.
 
-FROM tomcat:jre25-temurin-noble
+FROM eclipse-temurin:25-jre-alpine
 
 
 # API JAR file
@@ -57,16 +59,9 @@ ARG api_jar
 # Layering
 # --------
 #
-# Add the API JAR file and curl to wait for elasticsearch.
+# Add the API JAR file.
 
 ADD $api_jar /usr/local/registry-api-service/registry-api-service.jar
-
-RUN : &&\
-    apt-get update --quiet --yes &&\
-    apt-get install curl -y &&\
-    apt-get autoclean --quiet --yes &&\
-    rm --recursive --force /var/lib/apt/lists/* &&\
-    :
 
 
 # Image Morphology
@@ -80,9 +75,7 @@ ENV JAVA_OPTS="-Xmx6144m -Xms512m"
 
 WORKDIR /usr/local/registry-api-service
 EXPOSE  ${SERVER_PORT}
-CMD java $JAVA_OPTS -jar /usr/local/registry-api-service/registry-api-service.jar \
-    gov.nasa.pds.api.registry.SpringBootMain \
-    --server.port=$SERVER_PORT $SPRING_BOOT_APP_ARGS
+CMD ["sh", "-c", "exec java $JAVA_OPTS -jar /usr/local/registry-api-service/registry-api-service.jar gov.nasa.pds.api.registry.SpringBootMain --server.port=$SERVER_PORT $SPRING_BOOT_APP_ARGS"]
 
 # Labels
 # ------
@@ -90,6 +83,6 @@ CMD java $JAVA_OPTS -jar /usr/local/registry-api-service/registry-api-service.ja
 # `org.label-schema` is deprecated, but no one can figure out whatever
 # replaced it, so we'll use it here.
 
-LABEL "org.label-schema.name" "PDS Registry API"
-LABEL "org.label-schema.description" "Planetary Data System's Application Programmer's Interface for the Registry"
-LABEL "org.label-schema.url" "https://github.com/NASA-PDS/registry-api"
+LABEL org.label-schema.name="PDS Registry API"
+LABEL org.label-schema.description="Planetary Data System's Application Programmer's Interface for the Registry"
+LABEL org.label-schema.url="https://github.com/NASA-PDS/registry-api"
