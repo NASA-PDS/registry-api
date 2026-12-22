@@ -130,8 +130,8 @@ All test updates must be submitted as pull requests to the [`registry` repositor
 
 To validate the integration tests (mandatory for merge or release):
 
-    cd .github/workflow/
-    ./integraton_test.sh
+    cd .github/workflows/
+    ./integration_tests.sh
     git commit -a -m "update test results"
     git push 
 
